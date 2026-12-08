@@ -2327,3 +2327,52 @@ input[type = "file"]::file-selector-button { width: 100px; }
     padding: 12px 6px;
   }
 }
+
+/* Success banner for contact form */
+.success-banner {
+  background: #e8f0e6;
+  border: 2px solid var(--green-900);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: slideDown 0.3s ease-out;
+}
+
+.success-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.success-icon {
+  font-size: 24px;
+  color: var(--green-900);
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.success-banner strong {
+  color: var(--green-900);
+  display: block;
+}
+
+.success-banner p {
+  color: var(--text);
+  font-size: 14px;
+  margin: 4px 0 0 0;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
