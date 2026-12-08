@@ -2376,3 +2376,18 @@ input[type = "file"]::file-selector-button { width: 100px; }
     transform: translateY(0);
   }
 }
+
+/* Required field asterisk */
+.required {
+  color: var(--orange);
+  font-weight: bold;
+  margin-left: 2px;
+}
+
+/* Character counter */
+.char-count {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+  text-align: right;
+}
