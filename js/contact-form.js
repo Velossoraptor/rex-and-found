@@ -23,14 +23,9 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
     return;
   }
   
-  if (!email) {
-    alert('Please enter your email address');
-    return;
-  }
-  
   // Email validation - must contain @ and a proper domain
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailRegex.test(email)) {
+  if (!email || !emailRegex.test(email)) {
     alert('Please enter a valid email address (e.g., example@gmail.com)');
     return;
   }
