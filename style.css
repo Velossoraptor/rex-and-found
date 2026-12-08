@@ -1013,6 +1013,57 @@ button, input, select { font: inherit; }
 
 
 /* ---------- 12. Create and edit post ---------- */
+/* Page layout */
+
+.create-post-page {
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+
+#page_split {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  width: min(var(--container), calc(100% - 2.5rem));
+  margin-inline: auto;
+}
+
+/* Left column: mascot */
+
+#dinosaur {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  padding: 2rem;
+}
+
+#dinosaur #post_logo {
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Right column: form */
+
+#create-post-form {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 1.5rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+#create-post-form hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
 #post_title_grid {
   display: grid;
   grid-template-columns: 1fr 2fr;
@@ -1307,6 +1358,179 @@ input[type = "file"]::file-selector-button { width: 100px; }
 #submit_button:hover {
   background: #173f31;
   color: white;
+}
+
+/* Create and edit post refinements */
+
+.create-post-page #post_title {
+  color: var(--ink);
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin: 0 1rem 2rem;
+}
+
+#create-post-form #form_title {
+  font-size: 1.6rem;
+  margin-bottom: 1.5rem;
+}
+
+#create-post-form #button_grid {
+  gap: 12px;
+  margin-bottom: 1.5rem;
+}
+
+#create-post-form #lost,
+#create-post-form #found {
+  margin: 0;
+}
+
+#create-post-form #lost label,
+#create-post-form #found label {
+  padding: 16px 10px;
+}
+
+#create-post-form .line1 {
+  font-size: 1.1rem;
+}
+
+#create-post-form .line2 {
+  font-family: var(--font-body);
+  font-size: .75rem;
+}
+
+#create-post-form .labels {
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: .9rem;
+}
+
+/* Form inputs */
+
+#create-post-form #title,
+#create-post-form #category,
+#create-post-form #location,
+#create-post-form #full_description,
+#create-post-form #phone-number {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--white);
+}
+
+#create-post-form textarea {
+  resize: vertical;
+}
+
+#create-post-form #location {
+  height: 44px;
+}
+
+#create-post-form #full_description {
+  min-height: 120px;
+}
+
+#create-post-form input:focus-visible,
+#create-post-form textarea:focus-visible,
+#create-post-form select:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+
+/* Keyboard focus for lost/found selection */
+
+#create-post-form #lost:focus-within,
+#create-post-form #found:focus-within {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+
+/* Existing photos */
+
+#create-post-form #existing-photos {
+  grid-column: 1 / -1;
+  justify-content: center;
+}
+
+/* Contact information and privacy */
+
+#create-post-form #grid_form2 {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+#create-post-form #grid_form2 > * {
+  grid-column: 1 / -1;
+}
+
+.email-visibility-option {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  font-size: .9rem;
+  cursor: pointer;
+  padding-block: .5rem;
+}
+
+#show-email {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: var(--green-900);
+}
+
+.contact-privacy-note {
+  font-size: .8rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* Safety agreement and submission */
+
+#create-post-form #grid_form3 {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+#create-post-form #grid_form3 > * {
+  grid-column: 1 / -1;
+}
+
+#create-post-form #safety_agreement {
+  font-size: .8rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+#submit-message {
+  text-align: center;
+  font-size: .9rem;
+  overflow-wrap: anywhere;
+}
+
+#create-post-form #submit_button {
+  background: var(--green-900);
+  color: var(--white);
+  border: none;
+  min-height: 44px;
+  height: auto;
+  padding: 12px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s;
+}
+
+#create-post-form #submit_button:hover {
+  background: var(--green-800);
+}
+
+#create-post-form #submit_button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
 }
 
 /* ---------- 13. About page ---------- */
@@ -2036,4 +2260,70 @@ input[type = "file"]::file-selector-button { width: 100px; }
   .remove-photo-button { min-height: 44px; }
   .footer-cols { gap: 1.5rem; }
   input:not([type="radio"]):not([type="checkbox"]), textarea, select { font-size: 16px; }
+}
+
+/* ---------- 22. Create and edit post responsive ---------- */
+
+@media (max-width: 900px) {
+  #page_split {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 700px;
+    gap: 1.5rem;
+  }
+
+  #dinosaur {
+    padding: 0;
+  }
+
+  #dinosaur #post_logo {
+    width: 200px;
+    max-width: 100%;
+  }
+
+  #create-post-form {
+    padding: 1.25rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .create-post-page {
+    padding-block: 1.5rem;
+  }
+
+  .create-post-page #post_title {
+    margin-bottom: 1rem;
+  }
+
+  #page_split {
+    width: calc(100% - 2rem);
+    gap: 1rem;
+  }
+
+  #dinosaur #post_logo {
+    width: 140px;
+  }
+
+  #create-post-form {
+    padding: 1rem;
+    border-radius: var(--radius);
+  }
+
+  #create-post-form #grid_form,
+  #create-post-form #grid_form2,
+  #create-post-form #grid_form3 {
+    padding: 15px 0;
+  }
+
+  #create-post-form .line1 {
+    font-size: 1rem;
+  }
+
+  #create-post-form .line2 {
+    font-size: .75rem;
+  }
+
+  #create-post-form #lost label,
+  #create-post-form #found label {
+    padding: 12px 6px;
+  }
 }

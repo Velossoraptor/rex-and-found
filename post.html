@@ -51,13 +51,20 @@
        MAIN CONTENT (replace everything inside <main> per page)
        ===================================================== -->
 
-  <main>
-    <!--left side of screen-->
-    <h1 id="post_title">Post a Lost Item</h1>
-    <div id="page_split">
-      <div id="dinosaur">
-        <h1 id="temp_line">Put a Picture Here</h1>
-      </div>
+  <main class="create-post-page">
+
+  <h1 id="post_title">Post a Lost Item</h1>
+
+  <div id="page_split">
+
+    <!-- Left column: Rex mascot -->
+    <div id="dinosaur">
+      <img
+        src="https://vzzmpufeaceywcxcmwqu.supabase.co/storage/v1/object/public/post-images/rexandfoundlogo.png"
+        alt="Rex and Found mascot"
+        id="post_logo"
+      >
+    </div>
 
       <!--Right side of screen-->
       <form id="create-post-form">
@@ -173,7 +180,7 @@
         </div>
       </form>
    
-
+      </div>
   </main>
   <!-- =====================================================
        FOOTER (shared on every page)
